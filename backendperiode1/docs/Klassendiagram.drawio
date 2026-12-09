@@ -1,6 +1,6 @@
 <mxfile host="Electron" version="28.0.6">
   <diagram id="jaminKlassendiagram" name="Pagina-1">
-    <mxGraphModel dx="1281" dy="756" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1281" dy="756" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -95,6 +95,44 @@
         </mxCell>
         <mxCell id="sto" value="+ bindValue(parameter: string,&#10;                    value: mixed,&#10;                    type: int): boolean&#10;+ execute(): boolean&#10;+ fetch(): object&#10;+ fetchAll(): array[mixed]&#10;+ closeCursor(): boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="st" vertex="1">
           <mxGeometry x="0" y="26" width="220" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="ac" value="AllergeenController" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="230" width="340" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="aca" value="- allergeenModel: AllergeenModel" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="ac" vertex="1">
+          <mxGeometry x="0" y="26" width="340" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="acl" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="ac" vertex="1">
+          <mxGeometry x="0" y="51" width="340" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="aco" value="+ __construct(): void&#10;+ index(request: Request): View|RedirectResponse&#10;+ leverancier(productId: int): View|RedirectResponse" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="ac" vertex="1">
+          <mxGeometry x="0" y="59" width="340" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="am" value="AllergeenModel" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="530" width="380" height="204" as="geometry" />
+        </mxCell>
+        <mxCell id="ama" value="- pdo: PDO" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="am" vertex="1">
+          <mxGeometry x="0" y="26" width="380" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="aml" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="am" vertex="1">
+          <mxGeometry x="0" y="51" width="380" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="amo" value="+ __construct(pdo: PDO = null): void&#10;+ getAllergenen(): array[object]&#10;+ getAantalProductenMetAllergenen(allergeenId: ?int): int&#10;+ getProductenMetAllergenen(allergeenId: ?int,&#10;           limit: int, offset: int): array[object]&#10;+ getLeverancierGegevensByProductId(productId: int): object&#10;- bindAllergeenId(statement: PDOStatement,&#10;           allergeenId: ?int): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="am" vertex="1">
+          <mxGeometry x="0" y="59" width="380" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" value="Extends" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="ac" target="ctrl" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" value="" style="endArrow=open;endFill=1;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="ac" target="am" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" value="" style="endArrow=open;endFill=1;endSize=12;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.9;entryY=0;entryDx=0;entryDy=0;" parent="1" source="am" target="pdo" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1390" y="870" />
+              <mxPoint x="865" y="870" />
+            </Array>
+          </mxGeometry>
         </mxCell>
         <mxCell id="e11" value="Extends" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" parent="1" source="lc" target="ctrl" edge="1">
           <mxGeometry width="160" relative="1" as="geometry"></mxGeometry>

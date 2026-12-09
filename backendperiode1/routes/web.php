@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AllergeenController;
 use App\Http\Controllers\LeverancierController;
 use App\Http\Controllers\MagazijnController;
 use App\Http\Controllers\ProfileController;
@@ -51,6 +52,11 @@ Route::middleware('auth')->group(function () {
         Route::put('/leveranciers/{leverancierId}', [LeverancierController::class, 'update'])
             ->whereNumber('leverancierId')
             ->name('leverancier.update');
+
+        Route::get('/allergenen', [AllergeenController::class, 'index'])->name('allergeen.index');
+        Route::get('/allergenen/product/{productId}/leverancier', [AllergeenController::class, 'leverancier'])
+            ->whereNumber('productId')
+            ->name('allergeen.leverancier');
     });
 });
 
