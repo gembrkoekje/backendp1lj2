@@ -9,6 +9,8 @@
 -- 03            25-11-2026      Backend LJ2                 Tabel Contact toegevoegd met relatie naar Leverancier,
 --                                                           De Bron IsActief = 0, Opmerking VARCHAR(250),
 --                                                           leverdatums volgens opdracht 3
+-- 04            09-12-2026      Backend LJ2                 Opdracht 4: product Drop ninja's, leverancier Hom Ken Food
+--                                                           zonder contactgegevens (ContactId NULL)
 -- **********************************************************************************/
 
 DROP TABLE IF EXISTS ProductPerLeverancier;
@@ -68,7 +70,8 @@ VALUES
     ,('Winegums', '8719587327527', 0, 'Wordt niet meer geproduceerd', NOW(6), NOW(6))
     ,('Drop Munten', '8719587322345', 1, NULL, NOW(6), NOW(6))
     ,('Kruis Drop', '8719587322265', 1, NULL, NOW(6), NOW(6))
-    ,('Zoute Ruitjes', '8719587323256', 1, NULL, NOW(6), NOW(6));
+    ,('Zoute Ruitjes', '8719587323256', 1, NULL, NOW(6), NOW(6))
+    ,('Drop ninja''s', '8719587323277', 1, NULL, NOW(6), NOW(6));
 
 
 -- Step: 03
@@ -134,7 +137,7 @@ CREATE TABLE IF NOT EXISTS Leverancier
     ,ContactPersoon     VARCHAR(100)                    NOT NULL
     ,LeverancierNummer  VARCHAR(20)                     NOT NULL
     ,Mobiel             VARCHAR(15)                     NOT NULL
-    ,ContactId          INT             UNSIGNED        NOT NULL
+    ,ContactId          INT             UNSIGNED            NULL    DEFAULT NULL
     ,IsActief           BIT                             NOT NULL    DEFAULT 1
     ,Opmerking          VARCHAR(250)                        NULL    DEFAULT NULL
     ,DatumAangemaakt    DATETIME(6)                     NOT NULL    DEFAULT CURRENT_TIMESTAMP(6)
@@ -167,7 +170,8 @@ VALUES
     ,('Haribo', 'Sven Stalman', 'L1029324748', '06-24383291', 3, 1, NULL, NOW(6), NOW(6))
     ,('Basset', 'Joyce Stelterberg', 'L1023845773', '06-48293823', 4, 1, NULL, NOW(6), NOW(6))
     ,('De Bron', 'Remco Veenstra', 'L1023857736', '06-34291234', 5, 0, 'Leverancier is niet actief, gegevens kunnen niet gewijzigd worden', NOW(6), NOW(6))
-    ,('Quality Street', 'Johan Nooij', 'L1029234586', '06-23458456', 6, 1, NULL, NOW(6), NOW(6));
+    ,('Quality Street', 'Johan Nooij', 'L1029234586', '06-23458456', 6, 1, NULL, NOW(6), NOW(6))
+    ,('Hom Ken Food', 'Hom Ken', 'L1029234599', '06-23458477', NULL, 1, NULL, NOW(6), NOW(6));
 
 
 -- Step: 07
@@ -316,7 +320,8 @@ VALUES
     ,(12, 4, 1, NULL, NOW(6), NOW(6))
     ,(13, 1, 1, NULL, NOW(6), NOW(6))
     ,(13, 4, 1, NULL, NOW(6), NOW(6))
-    ,(13, 5, 1, NULL, NOW(6), NOW(6));
+    ,(13, 5, 1, NULL, NOW(6), NOW(6))
+    ,(14, 5, 1, NULL, NOW(6), NOW(6));
 
 
 -- Step: 13
@@ -379,4 +384,5 @@ VALUES
     ,(5, 11, '2023-04-10', 47, '2023-04-17', 1, NULL, NOW(6), NOW(6))
     ,(5, 11, '2023-04-19', 60, '2023-04-26', 1, NULL, NOW(6), NOW(6))
     ,(5, 12, '2023-04-11', 45, NULL, 1, NULL, NOW(6), NOW(6))
-    ,(5, 13, '2023-04-12', 23, NULL, 1, NULL, NOW(6), NOW(6));
+    ,(5, 13, '2023-04-12', 23, NULL, 1, NULL, NOW(6), NOW(6))
+    ,(7, 14, '2023-04-14', 20, NULL, 1, NULL, NOW(6), NOW(6));
