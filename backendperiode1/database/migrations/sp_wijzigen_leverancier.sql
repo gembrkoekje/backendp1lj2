@@ -84,7 +84,7 @@ BEGIN
             ,CONT.Postcode
             ,CONT.Stad
     FROM     Leverancier AS LEVE
-    INNER JOIN Contact AS CONT
+    LEFT JOIN Contact AS CONT
             ON CONT.Id = LEVE.ContactId
     WHERE    LEVE.Id   = p_LeverancierId;
 END$$
