@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\AllergeenModel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
 use PDOException;
 
 class AllergeenController extends Controller
@@ -22,7 +23,8 @@ class AllergeenController extends Controller
      */
     public function index(Request $request)
     {
-        $gevalideerd = $request->validate(
+        $validator = Validator::make(
+            $request->only('allergeenId'),
             ['allergeenId' => ['nullable', 'integer', 'min:1']],
             [
                 'allergeenId.integer' => 'Kies een geldig allergeen uit de keuzelijst.',
@@ -30,7 +32,11 @@ class AllergeenController extends Controller
             ],
         );
 
-        $allergeenId = isset($gevalideerd['allergeenId']) ? (int) $gevalideerd['allergeenId'] : null;
+        if ($validator->fails()) {
+            return redirect()->route('allergeen.index')->withErrors($validator);
+        }
+
+        $allergeenId = $request->filled('allergeenId') ? (int) $request->input('allergeenId') : null;
 
         try {
             $allergenen = $this->allergeenModel->getAllergenen();
