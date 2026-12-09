@@ -53,4 +53,12 @@ class User extends Authenticatable
     {
         return $this->hasRole('admin', 'manager');
     }
+
+    /**
+     * Controleert of de gebruiker het overzicht allergenen mag bekijken.
+     */
+    public function magAllergenenZien(): bool
+    {
+        return $this->hasRole('admin', 'manager');
+    }
 }
